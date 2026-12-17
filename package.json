@@ -1,0 +1,84 @@
+{
+  "name": "papertrade-yield",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Unofficial PAPER staking and yield dashboard for Papertrade (papertrade.xyz): protocol view, mint curve, realized USDC reward history from PaperStaking events, wallet view and wallet-signed stake, unstake, claim and distribute actions.",
+  "license": "Apache-2.0",
+  "author": "nirholas",
+  "type": "module",
+  "engines": {
+    "node": "^22.20.0 || >=24.5.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit -p site/functions",
+    "test": "vitest run",
+    "verify:signing": "node scripts/verify-signing.mjs",
+    "build:site": "npm run build:app && npm run build:docs",
+    "dev:site": "npm run build:site && cd site && wrangler pages dev --port 8795",
+    "deploy:site": "npm run build:site && cd site && wrangler pages deploy",
+    "build:app": "esbuild site/app.ts site/landing.ts --bundle --format=esm --minify --target=es2022 --sourcemap --outdir=site/public",
+    "build:docs": "node scripts/build-docs.mjs"
+  },
+  "keywords": [
+    "papertrade",
+    "paper",
+    "staking",
+    "yield",
+    "apr",
+    "hyperevm",
+    "hyperliquid",
+    "usdc",
+    "defi",
+    "paper-token",
+    "apy",
+    "yield-dashboard",
+    "perps",
+    "cloudflare-pages",
+    "typescript",
+    "crypto",
+    "web3",
+    "passive-income",
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "ai-agents",
+    "llms-txt",
+    "claude",
+    "codex",
+    "chatgpt",
+    "gemini",
+    "cursor"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/papertrade-yield.git"
+  },
+  "homepage": "https://papertrade-yield.pages.dev",
+  "bugs": {
+    "url": "https://github.com/nirholas/papertrade-yield/issues"
+  },
+  "dependencies": {
+    "lightweight-charts": "^5.4.0",
+    "papertrade-sdk": "github:nirholas/papertrade-sdk",
+    "viem": "^2.58.13"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "marked": "^18.4.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  },
+  "allowScripts": {
+    "workerd@1.20261006.1": true,
+    "esbuild@0.28.2": true
+  },
+  "mcpName": "io.github.nirholas/papertrade-yield",
+  "overrides": {
+    "semver": "7.8.5",
+    "tslib": "2.8.1",
+    "ws": "^8.23.1"
+  }
+}

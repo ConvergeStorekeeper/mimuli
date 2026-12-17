@@ -1,0 +1,19 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+node_modules
+dist
+*.tgz
+.env
+.dev.vars
+.wrangler
+site/public/app.js
+site/public/app.js.map
+site/public/app.js.*
+site/public/landing.js
+site/public/landing.js.map
+site/public/docs/
+site/public/llms-full.txt
+site/public/.well-known/mcp.json
+site/public/.well-known/mcp/
+site/public/.well-known/agent-card.json
+site/public/.well-known/agent.json
+site/public/.well-known/api-catalog
